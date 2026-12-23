@@ -38,3 +38,8 @@ nosetests.xml
 venv
 app.db
 microblog.log*
+
+# Local environment
+.venv
+.env
+logs
