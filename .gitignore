@@ -43,3 +43,6 @@ microblog.log*
 .venv
 .env
 logs
+
+# Local Elasticsearch
+.dev/

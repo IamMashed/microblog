@@ -13,3 +13,12 @@ make run        # http://127.0.0.1:5001
 ```
 
 `make help` lists the rest: tests, background worker, and a debug mail server that prints outgoing mail.
+
+## Known issues
+
+- **Posting fails when Elasticsearch is down.** If `ELASTICSEARCH_URL` is set but the server isn't running,
+  publishing a post shows an error page even though the post was saved, so it is easy to post twice.
+  `SearchableMixin.after_commit` (`app/models.py`) calls `add_to_index` (`app/search.py`), which doesn't catch
+  the connection error. The search page probably fails the same way (not tested).
+  - Until it's fixed: run `make search` first, or comment out `ELASTICSEARCH_URL` in `.env`.
+  - Planned fix: log the error and let the post through, then run `make reindex` to add missed posts to search.
